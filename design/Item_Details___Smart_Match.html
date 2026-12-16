@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details &amp; Smart Match — CGC FINDHUB</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5d8fb2ed7e3caf1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-blue': '#3157D5',
+        'on-primary-blue': '#FFFFFF',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#1E3A8A',
+        'deep-navy': '#172554',
+        'on-deep-navy': '#FFFFFF',
+        'canvas-bg': '#F5F7FC',
+        'on-canvas-bg': '#172554',
+        'surface-white': '#FFFFFF',
+        'on-surface-white': '#172554',
+        'secondary-text': '#64748B',
+        'border-subtle': '#E2E8F0',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-soft': '#E8F8F0',
+        'on-success-soft': '#005232',
+        'warning': '#E99A32',
+        'on-warning': '#2B1700',
+        'warning-soft': '#FFF4E5',
+        'on-warning-soft': '#673D00',
+        'danger': '#DC4545',
+        'on-danger': '#101010',
+        'danger-soft': '#FEECEC',
+        'on-danger-soft': '#910717',
+        'light-primary': '#3157D5',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F7FC',
+        'light-on-surface': '#172554',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-id': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-deep-navy font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-surface-white border-b border-border-subtle">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="#home" class="flex items-center gap-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-blue text-on-primary-blue">
+            <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy leading-none">CGC FINDHUB</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-secondary-text">City Group of Colleges</span>
+          </div>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="#home" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">Home</a>
+          <a href="#lost" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">Lost Items</a>
+          <a href="#found" data-design-text-token="label-lg" class="text-label-lg font-label text-primary-blue">Found Items</a>
+          <a href="#how-it-works" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">How It Works</a>
+          <a href="#about" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">About</a>
+        </nav>
+        <div class="flex items-center gap-sm">
+          <a href="#login" class="inline-flex items-center justify-center px-md py-2 rounded bg-surface-white text-deep-navy border border-border-subtle">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Login</span>
+          </a>
+          <a href="#register" class="inline-flex items-center justify-center px-md py-2 rounded bg-primary-blue text-on-primary-blue shadow-sm">
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Register</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl">
+      <a href="#found" class="inline-flex items-center gap-xs text-label-lg font-label text-primary-blue hover:text-deep-navy mb-lg">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Back to Found Items</span>
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left: Item Image & Collection Notice -->
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <div class="bg-surface-white border border-border-subtle rounded-xl p-md shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1UVFXrgqjwmWPOPnEjI2m9mmiBjB9dqcAeeKYhYRs0Zj5DuY5P-giVZ_I1YEYfNpYFJRlp0I4pkP6HY2kksN1Q5pzdWEIu2l7gAK5VBrc_oO_Aa7u1dJKIH5enDXW_wMbXw_HlIOGZYQlIaqx50OXIsIiXNDUa5j0FgEcoayNvOsYD4nnv4U4f0FTVIeZAvvVHbJI3Gx_spmVRtMQjTdrZHs6HjJdf29U0fDytVhouO75sLZgSQ" alt="Apple AirPods Pro (2nd Gen)" class="w-full aspect-[4/3] object-cover rounded-lg" data-stitch-original-src="5e61615f27927c4e===../../images/item_airpods.jpg">
+          </div>
+          <div class="bg-surface-white border border-border-subtle rounded-lg p-lg flex items-start gap-md">
+            <span class="w-10 h-10 rounded bg-primary-soft text-primary-blue inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">shield_lock</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Collection &amp; Privacy Notice</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-secondary-text mt-xs">
+                Deposited at the College Security Office (Main Gate). Finder contact details are protected and only visible to administrators during claim verification.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Metadata & Claim Action -->
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <section class="bg-surface-white border border-border-subtle rounded-xl p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <span data-design-text-token="mono-id" class="font-mono text-mono-id text-primary-blue bg-primary-soft px-3 py-1 rounded-full">CGC-FND-1028</span>
+              <span class="px-3 py-1 rounded-full bg-success-soft text-on-success-soft text-label-sm font-label">Found • Active</span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">Apple AirPods Pro (2nd Gen)</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-secondary-text text-pretty">
+              White wireless earbuds inside a MagSafe charging case, found near the north seating area of Block A Cafeteria after the afternoon break.
+            </p>
+
+            <dl class="grid grid-cols-2 gap-md pt-md border-t border-border-subtle">
+              <div>
+                <dt data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Category</dt>
+                <dd data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Electronics</dd>
+              </div>
+              <div>
+                <dt data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Colour</dt>
+                <dd data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">White</dd>
+              </div>
+              <div>
+                <dt data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Found Date</dt>
+                <dd data-design-text-token="title-md" class="font-title text-title-md text-deep-navy tabular-nums">Dec 15, 2026</dd>
+              </div>
+              <div>
+                <dt data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Location</dt>
+                <dd data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Block A Cafeteria</dd>
+              </div>
+            </dl>
+
+            <div class="pt-md border-t border-border-subtle flex flex-wrap items-center gap-md">
+              <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded bg-primary-blue text-on-primary-blue hover:bg-deep-navy shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-lg" class="text-label-lg font-label">Claim This Item</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Smart Match Suggestions -->
+          <section class="bg-surface-white border border-border-subtle rounded-xl p-lg shadow-sm">
+            <div class="flex items-center justify-between gap-sm mb-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Possible Lost Report Matches</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft text-label-sm font-label">Smart Match</span>
+            </div>
+            <p data-design-text-token="body-md" class="text-body-md text-secondary-text mb-md">
+              Suggestions are weighted by category (30%), name (25%), location (20%), colour (15%), and date (10%). Admins verify all claims manually.
+            </p>
+            <div class="bg-canvas-bg border border-border-subtle rounded p-md flex items-center justify-between gap-md">
+              <div>
+                <span data-design-text-token="mono-id" class="font-mono text-mono-id text-primary-blue">CGC-LST-1037</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">White AirPods Pro Charging Case</p>
+                <p data-design-text-token="label-sm" class="text-label-sm text-deep-navy">Block A • Dec 15, 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-success-soft text-on-success-soft text-label-sm font-label tabular-nums shrink-0">92% High Match</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-deep-navy text-on-deep-navy py-xl">
+      <div class="max-w-7xl mx-auto px-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div>
+          <p data-design-text-token="title-md" class="font-title text-title-md">CGC FINDHUB</p>
+          <p data-design-text-token="body-md" class="text-body-md opacity-80">City Group of Colleges • Smart Lost &amp; Found Item Management System</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-lg text-body-md opacity-90">
+          <a href="#about" class="hover:underline">About</a>
+          <a href="#contact" class="hover:underline">Contact &amp; Help</a>
+          <a href="#privacy" class="hover:underline">Privacy Policy</a>
+          <span>© 2026 City Group of Colleges</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

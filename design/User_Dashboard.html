@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard — CGC FINDHUB</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5d8fb2ed7e3caf1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-blue': '#3157D5',
+        'on-primary-blue': '#FFFFFF',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#1E3A8A',
+        'deep-navy': '#172554',
+        'on-deep-navy': '#FFFFFF',
+        'canvas-bg': '#F5F7FC',
+        'on-canvas-bg': '#172554',
+        'surface-white': '#FFFFFF',
+        'on-surface-white': '#172554',
+        'secondary-text': '#64748B',
+        'border-subtle': '#E2E8F0',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-soft': '#E8F8F0',
+        'on-success-soft': '#005232',
+        'warning': '#E99A32',
+        'on-warning': '#2B1700',
+        'warning-soft': '#FFF4E5',
+        'on-warning-soft': '#673D00',
+        'danger': '#DC4545',
+        'on-danger': '#101010',
+        'danger-soft': '#FEECEC',
+        'on-danger-soft': '#910717',
+        'light-primary': '#3157D5',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F7FC',
+        'light-on-surface': '#172554',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-id': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-deep-navy font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Authenticated Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-white border-b border-border-subtle">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="#home" class="flex items-center gap-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-blue text-on-primary-blue">
+            <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">CGC FINDHUB</span>
+        </a>
+
+        <nav aria-label="User" class="hidden md:flex items-center gap-lg">
+          <a href="#dashboard" data-design-text-token="label-lg" class="text-label-lg font-label text-primary-blue">Dashboard</a>
+          <a href="#my-reports" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">My Reports</a>
+          <a href="#my-claims" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">My Claims</a>
+          <a href="#browse" data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text hover:text-deep-navy">Browse Items</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-white border border-border-subtle text-deep-navy">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary-blue text-on-primary-blue text-label-sm font-label flex items-center justify-center tabular-nums">2</span>
+          </button>
+          <div class="flex items-center gap-sm pl-sm border-l border-border-subtle">
+            <span class="w-9 h-9 rounded-full bg-primary-soft text-primary-blue font-label text-label-lg flex items-center justify-center">AK</span>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-lg" class="text-label-lg font-label text-deep-navy leading-none">Aarav Kapoor</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">CGC-MCA-2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+      <!-- Welcome & Quick Actions -->
+      <section class="flex flex-wrap items-center justify-between gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">Welcome back, Aarav</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-deep-navy mt-xs">Track your lost &amp; found reports, ownership claims, and match alerts in one place.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <a href="#report-lost" class="inline-flex items-center gap-sm px-md py-2.5 rounded bg-primary-blue text-on-primary-blue hover:bg-deep-navy shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Report Lost Item</span>
+          </a>
+          <a href="#report-found" class="inline-flex items-center gap-sm px-md py-2.5 rounded bg-surface-white text-deep-navy border border-border-subtle hover:bg-primary-soft">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">Report Found Item</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+        <article class="bg-surface-white border border-border-subtle rounded-lg p-lg shadow-sm">
+          <span data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text">My Lost Reports</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy tabular-nums mt-sm">2</p>
+        </article>
+        <article class="bg-surface-white border border-border-subtle rounded-lg p-lg shadow-sm">
+          <span data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text">My Found Reports</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy tabular-nums mt-sm">1</p>
+        </article>
+        <article class="bg-surface-white border border-border-subtle rounded-lg p-lg shadow-sm">
+          <span data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text">Pending Claims</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy tabular-nums mt-sm">1</p>
+        </article>
+        <article class="bg-surface-white border border-border-subtle rounded-lg p-lg shadow-sm">
+          <span data-design-text-token="label-lg" class="text-label-lg font-label text-secondary-text">Returned Items</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy tabular-nums mt-sm">1</p>
+        </article>
+      </section>
+
+      <!-- Two-Column Workspace: My Reports & Notifications -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <section class="lg:col-span-7 bg-surface-white border border-border-subtle rounded-lg shadow-sm overflow-hidden">
+          <div class="p-lg border-b border-border-subtle flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">My Recent Reports</h2>
+            <a href="#my-reports" data-design-text-token="label-lg" class="text-label-lg font-label text-primary-blue">View All</a>
+          </div>
+          <div class="divide-y divide-border-subtle">
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <span data-design-text-token="mono-id" class="font-mono text-mono-id text-primary-blue">CGC-LST-1042</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Navy Dell Laptop Backpack</p>
+                <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Central Library • Dec 14, 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft text-label-sm font-label">Active</span>
+            </div>
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <span data-design-text-token="mono-id" class="font-mono text-mono-id text-primary-blue">CGC-FND-1019</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Casio fx-991EX Calculator</p>
+                <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Exam Hall 3 • Dec 10, 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-success-soft text-on-success-soft text-label-sm font-label">Returned</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5 bg-surface-white border border-border-subtle rounded-lg shadow-sm overflow-hidden">
+          <div class="p-lg border-b border-border-subtle flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Recent Notifications</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft text-label-sm font-label">2 New</span>
+          </div>
+          <div class="divide-y divide-border-subtle">
+            <div class="p-lg flex items-start gap-md bg-primary-soft">
+              <span class="material-symbols-outlined text-[20px] text-primary-blue mt-0.5">auto_awesome</span>
+              <div>
+                <p data-design-text-token="label-lg" class="text-label-lg font-label text-on-primary-soft">Possible Match Found</p>
+                <p data-design-text-token="body-md" class="text-body-md text-on-primary-soft">A found item matches your lost backpack (86% score).</p>
+              </div>
+            </div>
+            <div class="p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[20px] text-secondary-text mt-0.5">fact_check</span>
+              <div>
+                <p data-design-text-token="label-lg" class="text-label-lg font-label text-deep-navy">Claim Under Verification</p>
+                <p data-design-text-token="body-md" class="text-body-md text-secondary-text">Admin is reviewing your proof for CGC-FND-1028.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-blue: #3157D5;
+  --color-on-primary-blue: #FFFFFF;
+  --color-primary-soft: #EEF2FF;
+  --color-on-primary-soft: #1E3A8A;
+  --color-deep-navy: #172554;
+  --color-on-deep-navy: #FFFFFF;
+  --color-canvas-bg: #F5F7FC;
+  --color-on-canvas-bg: #172554;
+  --color-surface-white: #FFFFFF;
+  --color-on-surface-white: #172554;
+  --color-secondary-text: #64748B;
+  --color-border-subtle: #E2E8F0;
+  --color-success: #16A36A;
+  --color-on-success: #FFFFFF;
+  --color-success-soft: #E8F8F0;
+  --color-on-success-soft: #005232;
+  --color-warning: #E99A32;
+  --color-on-warning: #2B1700;
+  --color-warning-soft: #FFF4E5;
+  --color-on-warning-soft: #673D00;
+  --color-danger: #DC4545;
+  --color-on-danger: #FFFFFF;
+  --color-danger-soft: #FEECEC;
+  --color-on-danger-soft: #910717;
+
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes light-beam-spin {
+  from {
+    --beam-angle: 0deg;
+  }
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.light-beam-layer {
+  --beam-angle: 0deg;
+  animation: light-beam-spin 3.4s linear infinite;
+  will-change: background;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-beam-layer {
+    animation: none;
+    --beam-angle: 45deg;
+  }
+}
+
+.hero-orbit-stage {
+  --orbit-rx: 122px;
+  --orbit-aspect: 1.0492;
+  --orbit-inv-aspect: 0.9531;
+}
+
+@media (min-width: 640px) {
+  .hero-orbit-stage {
+    --orbit-rx: 220px;
+    --orbit-aspect: 0.7818;
+    --orbit-inv-aspect: 1.2791;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-orbit-stage {
+    --orbit-rx: 176px;
+    --orbit-aspect: 0.9545;
+    --orbit-inv-aspect: 1.0476;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-orbit-stage {
+    --orbit-rx: 220px;
+    --orbit-aspect: 0.7818;
+    --orbit-inv-aspect: 1.2791;
+  }
+}
+
+@keyframes hero-orbit-spin {
+  from {
+    transform: rotate(var(--orbit-start, 0deg));
+  }
+  to {
+    transform: rotate(var(--orbit-end, 360deg));
+  }
+}
+
+@keyframes hero-orbit-counter {
+  from {
+    transform: rotate(var(--orbit-neg-start, 0deg));
+  }
+  to {
+    transform: rotate(var(--orbit-neg-end, -360deg));
+  }
+}
+
+@keyframes hero-item-float {
+  0%,
+  100% {
+    transform: translate3d(0, 3px, 0) rotate(var(--float-tilt-a, -2.5deg));
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(var(--float-tilt-b, 2.5deg));
+  }
+}
+
+.hero-orbit-arm {
+  transform: rotate(var(--orbit-start, 0deg));
+  animation: hero-orbit-spin var(--orbit-duration, 22s) linear infinite;
+  will-change: transform;
+}
+
+.hero-orbit-counter {
+  transform: rotate(var(--orbit-neg-start, 0deg));
+  animation: hero-orbit-counter var(--orbit-duration, 22s) linear infinite;
+  will-change: transform;
+}
+
+.hero-orbit-float {
+  animation: hero-item-float var(--float-duration, 4s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.hero-orbit-arm:hover,
+.hero-orbit-arm:hover .hero-orbit-counter,
+.hero-orbit-arm:hover .hero-orbit-float,
+.hero-orbit-arm:focus-within,
+.hero-orbit-arm:focus-within .hero-orbit-counter,
+.hero-orbit-arm:focus-within .hero-orbit-float {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-arm,
+  .hero-orbit-counter,
+  .hero-orbit-float {
+    animation: none !important;
+  }
+
+  .hero-orbit-arm {
+    transform: rotate(var(--orbit-start, 0deg));
+  }
+
+  .hero-orbit-counter {
+    transform: rotate(var(--orbit-neg-start, 0deg));
+  }
+
+  .hero-orbit-float {
+    transform: none;
+  }
+}
+
+

@@ -1,0 +1,6 @@
+{
+  "name": "CGC FINDHUB",
+  "description": "City Group of Colleges — Smart Lost & Found Item Management System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

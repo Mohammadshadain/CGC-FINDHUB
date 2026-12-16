@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — CGC FINDHUB</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5d8fb2ed7e3caf1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-blue': '#3157D5',
+        'on-primary-blue': '#FFFFFF',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#1E3A8A',
+        'deep-navy': '#172554',
+        'on-deep-navy': '#FFFFFF',
+        'canvas-bg': '#F5F7FC',
+        'on-canvas-bg': '#172554',
+        'surface-white': '#FFFFFF',
+        'on-surface-white': '#172554',
+        'secondary-text': '#64748B',
+        'border-subtle': '#E2E8F0',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-soft': '#E8F8F0',
+        'on-success-soft': '#005232',
+        'warning': '#E99A32',
+        'on-warning': '#2B1700',
+        'warning-soft': '#FFF4E5',
+        'on-warning-soft': '#673D00',
+        'danger': '#DC4545',
+        'on-danger': '#101010',
+        'danger-soft': '#FEECEC',
+        'on-danger-soft': '#910717',
+        'light-primary': '#3157D5',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F7FC',
+        'light-on-surface': '#172554',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-id': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas-bg text-deep-navy font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Admin Sidebar -->
+    <aside class="w-64 bg-deep-navy text-on-deep-navy min-h-screen flex flex-col shrink-0">
+      <div class="p-lg border-b border-primary-blue flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-blue text-on-primary-blue">
+          <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+        </span>
+        <div>
+          <p data-design-text-token="title-md" class="font-title text-title-md leading-none">CGC FINDHUB</p>
+          <p data-design-text-token="label-sm" class="text-label-sm opacity-80 mt-0.5">Admin Console</p>
+        </div>
+      </div>
+
+      <nav aria-label="Admin" class="p-md flex-1 flex flex-col gap-xs">
+        <a href="#admin" class="flex items-center gap-sm px-md py-2.5 rounded bg-primary-blue text-on-primary-blue">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Dashboard</span>
+        </a>
+        <a href="#manage-lost" class="flex items-center gap-sm px-md py-2.5 rounded opacity-85 hover:opacity-100">
+          <span class="material-symbols-outlined text-[20px]">search_off</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Manage Lost Items</span>
+        </a>
+        <a href="#manage-found" class="flex items-center gap-sm px-md py-2.5 rounded opacity-85 hover:opacity-100">
+          <span class="material-symbols-outlined text-[20px]">inventory</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Manage Found Items</span>
+        </a>
+        <a href="#manage-claims" class="flex items-center gap-sm px-md py-2.5 rounded opacity-85 hover:opacity-100">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Manage Claims</span>
+        </a>
+        <a href="#returned" class="flex items-center gap-sm px-md py-2.5 rounded opacity-85 hover:opacity-100">
+          <span class="material-symbols-outlined text-[20px]">verified</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Returned Items</span>
+        </a>
+        <a href="#users" class="flex items-center gap-sm px-md py-2.5 rounded opacity-85 hover:opacity-100">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">Manage Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Admin Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-white border-b border-border-subtle px-xl h-16 flex items-center justify-between">
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Administrative Overview</h1>
+        <div class="flex items-center gap-md">
+          <span class="px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft text-label-sm font-label">Security &amp; Verification Desk</span>
+        </div>
+      </header>
+
+      <main class="p-xl flex flex-col gap-xl">
+        <!-- 6 Admin KPIs -->
+        <section class="grid grid-cols-2 lg:grid-cols-6 gap-md">
+          <article class="bg-surface-white border border-border-subtle rounded-lg p-md shadow-sm">
+            <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Total Users</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums mt-xs">1,240</p>
+          </article>
+          <article class="bg-surface-white border border-border-subtle rounded-lg p-md shadow-sm">
+            <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Total Reports</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums mt-xs">284</p>
+          </article>
+          <article class="bg-surface-white border border-border-subtle rounded-lg p-md shadow-sm">
+            <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Lost Items</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums mt-xs">112</p>
+          </article>
+          <article class="bg-surface-white border border-border-subtle rounded-lg p-md shadow-sm">
+            <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Found Items</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums mt-xs">172</p>
+          </article>
+          <article class="bg-surface-white border border-border-subtle rounded-lg p-md shadow-sm">
+            <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Pending Claims</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums mt-xs">9</p>
+          </article>
+          <article class="bg-surface-white border border-border-subtle rounded-lg p-md shadow-sm">
+            <p data-design-text-token="label-sm" class="text-label-sm text-secondary-text">Returned Items</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums mt-xs">148</p>
+          </article>
+        </section>
+
+        <!-- Recent Claims Queue Table -->
+        <section class="bg-surface-white border border-border-subtle rounded-lg shadow-sm overflow-hidden">
+          <div class="p-lg border-b border-border-subtle flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Ownership Claims Pending Verification</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-secondary-text">Approve claims only after inspecting private proof. Physical return is confirmed separately.</p>
+            </div>
+            <a href="#manage-claims" data-design-text-token="label-lg" class="text-label-lg font-label text-primary-blue">Open Queue</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas-bg border-b border-border-subtle">
+                <tr>
+                  <th scope="col" class="px-lg py-3 text-label-sm font-label text-deep-navy uppercase">Claim ID</th>
+                  <th scope="col" class="px-lg py-3 text-label-sm font-label text-deep-navy uppercase">Item</th>
+                  <th scope="col" class="px-lg py-3 text-label-sm font-label text-deep-navy uppercase">Claimant</th>
+                  <th scope="col" class="px-lg py-3 text-label-sm font-label text-deep-navy uppercase">Status</th>
+                  <th scope="col" class="px-lg py-3 text-label-sm font-label text-deep-navy uppercase">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr>
+                  <td class="px-lg py-4 font-mono text-mono-id text-primary-blue">CLM-2041</td>
+                  <td class="px-lg py-4 text-body-md font-medium text-deep-navy">Apple AirPods Pro (CGC-FND-1028)</td>
+                  <td class="px-lg py-4 text-body-md text-secondary-text">Riya Sharma</td>
+                  <td class="px-lg py-4"><span class="px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft text-label-sm font-label">Under Verification</span></td>
+                  <td class="px-lg py-4"><button type="button" class="px-md py-1.5 rounded bg-primary-blue text-on-primary-blue text-label-sm font-label">Review Proof</button></td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-4 font-mono text-mono-id text-primary-blue">CLM-2039</td>
+                  <td class="px-lg py-4 text-body-md font-medium text-deep-navy">Brown Leather Wallet (CGC-FND-1031)</td>
+                  <td class="px-lg py-4 text-body-md text-secondary-text">Karan Mehta</td>
+                  <td class="px-lg py-4"><span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft text-label-sm font-label">Claim Approved</span></td>
+                  <td class="px-lg py-4"><button type="button" class="px-md py-1.5 rounded bg-surface-white border border-border-subtle text-deep-navy text-label-sm font-label">Confirm Return</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

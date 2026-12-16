@@ -1,0 +1,240 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email in [
+        'afrah.abdulwahab15@gmail.com',
+        'shadain044714@gmail.com'
+      ];
+    }
+
+    function isValidItem(data) {
+      return data.keys().hasAll([
+          'itemId', 'type', 'itemName', 'category', 'brand', 'colour',
+          'description', 'imageUrl', 'location', 'eventDate',
+          'collectionOption', 'collectionPointLabel', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'itemId', 'type', 'itemName', 'category', 'brand', 'colour',
+          'description', 'imageUrl', 'location', 'eventDate',
+          'collectionOption', 'collectionPointLabel', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.itemId is string && data.itemId.size() >= 5 && data.itemId.size() <= 24 &&
+        data.itemId.matches('^CGC-(LST|FND)-[0-9]{4,6}$') &&
+        data.type in ['lost', 'found'] &&
+        data.itemName is string && data.itemName.size() >= 2 && data.itemName.size() <= 120 &&
+        data.category in [
+          'Electronics', 'Documents / ID Cards', 'Bags', 'Wallets',
+          'Keys', 'Clothing', 'Books / Stationery', 'Accessories', 'Other'
+        ] &&
+        data.brand is string && data.brand.size() <= 80 &&
+        data.colour is string && data.colour.size() >= 2 && data.colour.size() <= 40 &&
+        data.description is string && data.description.size() >= 5 && data.description.size() <= 1000 &&
+        data.imageUrl is string && data.imageUrl.size() <= 600 &&
+        data.location is string && data.location.size() >= 2 && data.location.size() <= 120 &&
+        data.eventDate is string && data.eventDate.size() >= 4 && data.eventDate.size() <= 20 &&
+        data.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.collectionOption in ['lost_report', 'with_finder', 'security_office', 'other_approved'] &&
+        data.collectionPointLabel is string && data.collectionPointLabel.size() <= 140 &&
+        data.status in ['Active', 'Possible Match', 'Claim Pending', 'Returned'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateReport(data) {
+      return data.keys().hasAll([
+          'itemDocId', 'itemId', 'reporterName', 'reporterMobile',
+          'reporterEmail', 'collectionLocationDetails', 'privateDescription',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'itemDocId', 'itemId', 'reporterName', 'reporterMobile',
+          'reporterEmail', 'collectionLocationDetails', 'privateDescription',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.itemDocId is string && isValidId(data.itemDocId) &&
+        data.itemId is string && data.itemId.size() >= 5 && data.itemId.size() <= 24 &&
+        data.itemId.matches('^CGC-(LST|FND)-[0-9]{4,6}$') &&
+        data.reporterName is string && data.reporterName.size() >= 2 && data.reporterName.size() <= 80 &&
+        data.reporterMobile is string && data.reporterMobile.size() >= 7 && data.reporterMobile.size() <= 25 &&
+        data.reporterEmail is string && data.reporterEmail.size() <= 120 &&
+        data.collectionLocationDetails is string && data.collectionLocationDetails.size() <= 240 &&
+        data.privateDescription is string && data.privateDescription.size() <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClaim(data) {
+      return data.keys().hasAll([
+          'claimId', 'itemDocId', 'itemId', 'itemTitle',
+          'claimantName', 'claimantMobile', 'claimantEmail',
+          'proofDescription', 'identifyingFeatures', 'additionalEvidence',
+          'status', 'adminRemarks', 'reviewedBy',
+          'reviewedAtIso', 'completedAtIso', 'handoverConfirmed',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'claimId', 'itemDocId', 'itemId', 'itemTitle',
+          'claimantName', 'claimantMobile', 'claimantEmail',
+          'proofDescription', 'identifyingFeatures', 'additionalEvidence',
+          'status', 'adminRemarks', 'reviewedBy',
+          'reviewedAtIso', 'completedAtIso', 'handoverConfirmed',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.claimId is string && data.claimId.size() >= 5 && data.claimId.size() <= 24 &&
+        data.claimId.matches('^CLM-[0-9]{4,6}$') &&
+        data.itemDocId is string && isValidId(data.itemDocId) &&
+        data.itemId is string && data.itemId.size() >= 5 && data.itemId.size() <= 24 &&
+        data.itemTitle is string && data.itemTitle.size() >= 2 && data.itemTitle.size() <= 120 &&
+        data.claimantName is string && data.claimantName.size() >= 2 && data.claimantName.size() <= 80 &&
+        data.claimantMobile is string && data.claimantMobile.size() >= 7 && data.claimantMobile.size() <= 25 &&
+        data.claimantEmail is string && data.claimantEmail.size() <= 120 &&
+        data.proofDescription is string && data.proofDescription.size() >= 10 && data.proofDescription.size() <= 1000 &&
+        data.identifyingFeatures is string && data.identifyingFeatures.size() >= 2 && data.identifyingFeatures.size() <= 500 &&
+        data.additionalEvidence is string && data.additionalEvidence.size() <= 500 &&
+        data.status in ['Pending', 'Under Verification', 'Approved', 'Rejected', 'Completed'] &&
+        data.adminRemarks is string && data.adminRemarks.size() <= 500 &&
+        data.reviewedBy is string && data.reviewedBy.size() <= 128 &&
+        data.reviewedAtIso is string && data.reviewedAtIso.size() <= 40 &&
+        data.completedAtIso is string && data.completedAtIso.size() <= 40 &&
+        data.handoverConfirmed is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+          'notificationId', 'title', 'message', 'recipientContact',
+          'relatedItemId', 'isRead', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'notificationId', 'title', 'message', 'recipientContact',
+          'relatedItemId', 'isRead', 'createdAt', 'updatedAt'
+        ]) &&
+        data.notificationId is string && isValidId(data.notificationId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 320 &&
+        data.recipientContact is string && data.recipientContact.size() <= 120 &&
+        data.relatedItemId is string && data.relatedItemId.size() <= 128 &&
+        data.isRead is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Public campus lost & found items (zero PII; public create + admin management)
+    match /items/{itemId} {
+      allow get: if isValidId(itemId) && existing().status in ['Active', 'Possible Match', 'Claim Pending', 'Returned'];
+      allow list: if resource.data.status in ['Active', 'Possible Match', 'Claim Pending', 'Returned'];
+      allow create: if isValidId(itemId) &&
+        isValidItem(incoming()) &&
+        incoming().status in ['Active', 'Possible Match'] &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidItem(incoming()) &&
+        incoming().itemId == existing().itemId &&
+        incoming().type == existing().type &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Confidential reporter/finder contact details (public atomic create only; strictly admin read/manage)
+    match /privateReports/{reportId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(reportId) &&
+        isValidPrivateReport(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/items/$(incoming().itemDocId));
+      allow update: if isAdmin() &&
+        isValidId(reportId) &&
+        isValidPrivateReport(incoming()) &&
+        incoming().itemDocId == existing().itemDocId &&
+        incoming().itemId == existing().itemId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+
+    // Confidential ownership claims (public create starting at Pending; strictly admin read/review/handover)
+    match /claims/{claimId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(claimId) &&
+        isValidClaim(incoming()) &&
+        incoming().status == 'Pending' &&
+        incoming().handoverConfirmed == false &&
+        incoming().adminRemarks == '' &&
+        incoming().reviewedBy == '' &&
+        incoming().reviewedAtIso == '' &&
+        incoming().completedAtIso == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/items/$(incoming().itemDocId)) &&
+        get(/databases/$(database)/documents/items/$(incoming().itemDocId)).data.status != 'Returned';
+      allow update: if isAdmin() &&
+        isValidId(claimId) &&
+        isValidClaim(incoming()) &&
+        incoming().claimId == existing().claimId &&
+        incoming().itemDocId == existing().itemDocId &&
+        incoming().itemId == existing().itemId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'adminRemarks', 'reviewedBy',
+          'reviewedAtIso', 'completedAtIso', 'handoverConfirmed', 'updatedAt'
+        ]) &&
+        (
+          incoming().status != 'Completed' ||
+          (incoming().handoverConfirmed == true && incoming().reviewedBy == request.auth.uid)
+        );
+      allow delete: if isAdmin() && isValidId(claimId);
+    }
+
+    // Administrative notifications
+    match /notifications/{notificationId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().notificationId == existing().notificationId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['isRead', 'title', 'message', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "Item": {
+      "title": "Item",
+      "description": "Public lost or found campus item listing without private PII or confidential proof.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^CGC-(LST|FND)-[0-9]{4,6}$",
+          "description": "Public report reference code such as CGC-LST-1001 or CGC-FND-1001."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["lost", "found"],
+          "description": "Report direction: lost or found."
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Public name of the item."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electronics",
+            "Documents / ID Cards",
+            "Bags",
+            "Wallets",
+            "Keys",
+            "Clothing",
+            "Books / Stationery",
+            "Accessories",
+            "Other"
+          ],
+          "description": "Item category."
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional brand or manufacturer."
+        },
+        "colour": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Primary colour of the item."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Public physical description without sensitive proof."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Optional Cloudinary image URL."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Campus location where item was lost or found."
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO YYYY-MM-DD lostDate or foundDate."
+        },
+        "collectionOption": {
+          "type": "string",
+          "enum": ["lost_report", "with_finder", "security_office", "other_approved"],
+          "description": "Custody status for found items."
+        },
+        "collectionPointLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140,
+          "description": "Non-PII public custody location label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Possible Match", "Claim Pending", "Returned"],
+          "description": "Public report lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "itemId",
+        "type",
+        "itemName",
+        "category",
+        "brand",
+        "colour",
+        "description",
+        "imageUrl",
+        "location",
+        "eventDate",
+        "collectionOption",
+        "collectionPointLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateReport": {
+      "title": "PrivateReport",
+      "description": "Confidential reporter and finder contact details accessible strictly to authorized administrators.",
+      "type": "object",
+      "properties": {
+        "itemDocId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^CGC-(LST|FND)-[0-9]{4,6}$"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "reporterMobile": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25
+        },
+        "reporterEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "collectionLocationDetails": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "privateDescription": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "itemDocId",
+        "itemId",
+        "reporterName",
+        "reporterMobile",
+        "reporterEmail",
+        "collectionLocationDetails",
+        "privateDescription",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Claim": {
+      "title": "Claim",
+      "description": "Confidential ownership claim submitted by a visitor and readable/manageable exclusively by authorized administrators.",
+      "type": "object",
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^CLM-[0-9]{4,6}$"
+        },
+        "itemDocId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 24
+        },
+        "itemTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "claimantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "claimantMobile": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25
+        },
+        "claimantEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "proofDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "identifyingFeatures": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "additionalEvidence": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Under Verification", "Approved", "Rejected", "Completed"]
+        },
+        "adminRemarks": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "reviewedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "reviewedAtIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "completedAtIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "handoverConfirmed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "claimId",
+        "itemDocId",
+        "itemId",
+        "itemTitle",
+        "claimantName",
+        "claimantMobile",
+        "claimantEmail",
+        "proofDescription",
+        "identifyingFeatures",
+        "additionalEvidence",
+        "status",
+        "adminRemarks",
+        "reviewedBy",
+        "reviewedAtIso",
+        "completedAtIso",
+        "handoverConfirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Administrative dispatch and handover activity notifications.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "recipientContact": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "relatedItemId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "notificationId",
+        "title",
+        "message",
+        "recipientContact",
+        "relatedItemId",
+        "isRead",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/Item" },
+      "description": "Public campus lost & found listings with zero PII."
+    },
+    "/privateReports/{reportId}": {
+      "schema": { "$ref": "#/entities/PrivateReport" },
+      "description": "Strictly private reporter and finder contact info isolated to authorized administrators."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/Claim" },
+      "description": "Confidential ownership claims isolated to authorized administrators."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Administrative activity and handover notifications."
+    }
+  }
+}
